@@ -2,12 +2,12 @@
 
 ## Le binôme
 
-| | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
-|---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+|             | Nom et prénom                                    | Numéro d'étudiant | Identifiant GitHub ou GitLab |
+| ----------- | ------------------------------------------------- | ------------------- | ---------------------------- |
+| Étudiant A | ANDRIATSILAVO Laingotiana Ny Andry Fitiavana Elia | ETU004832           | Pota-ta                      |
+| Étudiant B | RANJANAVALONA Miangola Natty                      | ETU004834           | Natty216                     |
 
-Adresse du dépôt public : 
+Adresse du dépôt public :
 
 ---
 
@@ -84,16 +84,20 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ---
 
-## Réponses aux questions de réflexion
+# Réponses aux questions de réflexion
 
-### Niveau 1
+## Niveau 1
 
-1. 
-2. 
-3. 
+### 1. Les champs du formulaire sont en texte libre. Pourquoi ne pas compter seulement sur les contrôles du navigateur ?
 
-### Niveau 2
+Les contrôles du navigateur ne sont pas suffisants parce qu'ils peuvent être contournés ou désactivés par l'utilisateur. Une personne peut aussi envoyer directement des données incorrectes au serveur. C'est pourquoi il faut également vérifier les informations en PHP avant de les enregistrer dans la base de données. Cela permet de garantir que les données sont correctes, même si les contrôles du navigateur ne fonctionnent pas.
 
-1. 
-2. 
-3. 
+### 2. Une réservation annulée ne doit jamais compter dans la disponibilité. Dans votre code, à quel endroit cette règle est-elle appliquée ? Que verrait Mme Hanta si on l'oubliait ?
+
+Cette règle est appliquée dans la requête SQL qui calcule le nombre de couverts déjà réservés. On doit uniquement prendre en compte les réservations dont le statut est « confirmee ». Si on oubliait cette condition, les réservations annulées seraient encore comptabilisées. Mme Hanta pourrait alors croire que la cuisine est complète alors qu'il reste des places disponibles.
+
+### 3. Pourquoi vérifier les règles dans un ordre fixe ? Donnez un exemple de saisie qui viole deux règles à la fois, et indiquez laquelle s'affiche.
+
+On vérifie les règles dans un ordre fixe pour que le résultat soit toujours clair et prévisible. Cela permet aussi d'éviter de vérifier la disponibilité ou les dates si les informations de base sont déjà incorrectes.
+
+Par exemple, si le client laisse son nom vide et indique une date de début qui ne respecte pas le délai de préparation, il y a deux erreurs : R1 et R3. Mais comme R1 est vérifiée avant R3, c'est le message d'erreur de R1 qui s'affiche en premier.
