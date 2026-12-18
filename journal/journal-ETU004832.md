@@ -2,7 +2,7 @@
 
 - **Nom et prénom** : ANDRIATSILAVO Laingotiana Ny Andry Fitiavana Elia
 - **Numéro d'étudiant** : ETU004832
-- **Rôle dans le binôme** : branche Fitiavana
+- **Rôle dans le binôme** : A
 - **Dépôt** : https://github.com/Pota-ta/cantine-s3-Fitiavana-Natty
 - **Binôme** : RANJANAVALONA Miangola Natty(ETU004834)
 
