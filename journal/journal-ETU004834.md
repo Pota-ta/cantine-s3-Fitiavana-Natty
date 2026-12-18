@@ -1,7 +1,7 @@
 # Journal de travail : ETU004834
 - **Nom et prénom** : RANJANAVALONA Miangola Natty
 - **Numéro d'étudiant** : ETU004834
-- **Rôle dans le binôme** : B (Nat, branche `Natty`)
+- **Rôle dans le binôme** : B 
 - **Dépôt** : https://github.com/Pota-ta/cantine-s3-Fitiavana-Natty
 - **Binôme** : ANDRIATSILAVO Laingotiana Ny Andry Fitiavana Elia ETU004832
 
