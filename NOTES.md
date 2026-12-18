@@ -101,3 +101,23 @@ Cette règle est appliquée dans la requête SQL qui calcule le nombre de couver
 On vérifie les règles dans un ordre fixe pour que le résultat soit toujours clair et prévisible. Cela permet aussi d'éviter de vérifier la disponibilité ou les dates si les informations de base sont déjà incorrectes.
 
 Par exemple, si le client laisse son nom vide et indique une date de début qui ne respecte pas le délai de préparation, il y a deux erreurs : R1 et R3. Mais comme R1 est vérifiée avant R3, c'est le message d'erreur de R1 qui s'affiche en premier.
+
+
+
+Niveau 2
+
+1. Pourquoi garde-t-on l'argent en entiers (Ariary) plutôt qu'en nombres à virgule ? Cherchez dans PHP le résultat de 0.1 + 0.2 == 0.3 et expliquez.
+
+On utilise des nombres entiers pour éviter les erreurs de calcul avec les nombres décimaux. En informatique, les nombres à virgule ne sont pas toujours représentés exactement en mémoire. Par exemple, en PHP, l'expression 0.1 + 0.2 == 0.3 retourne false à cause de la précision limitée des nombres flottants. Comme les montants sont en Ariary, on préfère donc utiliser des entiers pour avoir des calculs plus fiables.
+
+2. Pourquoi marquer la réservation « annulée » plutôt que de supprimer la ligne ? Citez deux informations qu'on perdrait avec une suppression.
+
+On garde la réservation dans la base de données en changeant simplement son statut en « annulee » pour conserver son historique. Si on supprimait directement la ligne, on perdrait notamment les informations sur le client et sa réservation, ainsi que le montant initial et les informations concernant le remboursement. Garder la ligne permet aussi de savoir qu'une réservation a été annulée et de ne plus la compter dans les disponibilités.
+
+3. Pourquoi passer la date du jour en paramètre plutôt que de lire l'horloge du serveur ? Donnez deux avantages pour les tests.
+
+On passe la date du jour en paramètre pour que le programme utilise la date donnée dans le formulaire et non celle de l'ordinateur ou du serveur. Cela présente deux avantages pour les tests :
+
+On peut refaire les mêmes tests à n'importe quel moment et obtenir les mêmes résultats.
+
+On peut tester facilement différentes situations en changeant simplement la date du jour, sans devoir attendre une date précise.
